@@ -1,0 +1,25 @@
+{
+  "name": "nemesis-finanzen-app",
+  "version": "1.0.0",
+  "description": "Finanz-Agent mit Live-Status und Ollama-Chat",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "finanzen",
+    "ollama",
+    "aktien",
+    "krypto",
+    "etf"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.22.1",
+    "node-fetch": "^2.7.0",
+    "rss-parser": "^3.13.0"
+  }
+}

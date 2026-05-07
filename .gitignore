@@ -1,0 +1,13 @@
+# Dependencies
+app/node_modules/
+
+# Secrets and local config
+app/.env
+
+# Runtime / user data (passwörter, leads, trades)
+app/data/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

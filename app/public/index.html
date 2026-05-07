@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nemesis Finanzen Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="hero">
+        <img id="coverImage" src="/cover.jpg" alt="Nemesis Cover" onerror="this.style.display='none'" />
+        <div class="heroOverlay">
+          <h1>Nemesis Finanzen Agent</h1>
+          <p>Live Status: <span id="health">lade...</span></p>
+          <p id="motivationQuote" class="tagline">Motivation lädt...</p>
+          <p class="tagline">Luxury Miami 80s Quant Desk für Banker, Investoren und High-Performer.</p>
+          <div class="row">
+            <button id="executiveToggle" class="execToggle">Executive Mode: AUS</button>
+            <button id="themeToggle" class="execToggle">Theme: Miami</button>
+            <button id="ambienceToggle" class="execToggle">Ambiente: AUS</button>
+            <select id="ambienceProfile">
+              <option value="jazz">Jazz</option>
+              <option value="deep">Deep Focus</option>
+              <option value="noir">Noir</option>
+            </select>
+            <label class="duckLabel"><input id="autoDuck" type="checkbox" checked /> Auto-Duck</label>
+            <input id="ambienceVolume" type="range" min="0" max="100" value="35" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="optional-section">
+        <h2>Login</h2>
+        <div class="grid2">
+          <input id="username" placeholder="Benutzername" />
+          <input id="password" type="password" placeholder="Passwort (min. 6)" />
+        </div>
+        <div class="row">
+          <button id="registerBtn">Registrieren</button>
+          <button id="loginBtn">Login</button>
+          <span id="authState">Nicht eingeloggt</span>
+        </div>
+      </section>
+
+      <section class="optional-section">
+        <h2>Kategorien</h2>
+        <div class="chips">
+          <button class="chip active" data-category="aktien">Aktien</button>
+          <button class="chip" data-category="krypto">Kryptos</button>
+          <button class="chip" data-category="etfs">ETFs</button>
+          <button class="chip" data-category="news">News</button>
+          <button class="chip" data-category="favoriten">Favoriten</button>
+        </div>
+      </section>
+
+      <section class="optional-section">
+        <h2>Live Markt (Aktien/ETFs)</h2>
+        <canvas id="marketChart" height="90"></canvas>
+        <pre id="marketData"></pre>
+      </section>
+
+      <section class="optional-section">
+        <h2>Live Krypto</h2>
+        <pre id="cryptoData"></pre>
+      </section>
+
+      <section class="optional-section">
+        <h2>News</h2>
+        <div id="newsFlash"></div>
+        <ul id="newsData"></ul>
+      </section>
+
+      <section>
+        <h2>Zielebuch</h2>
+        <div class="grid3">
+          <input id="goalTitle" placeholder="Ziel, z.B. 1 Mio Trading-Kapital" />
+          <input id="goalTargetDate" type="date" />
+          <input id="goalTargetValue" type="number" step="1" placeholder="Target-Wert, z.B. 100" />
+        </div>
+        <input id="goalNotes" placeholder="Notizen zum Ziel (Strategie, Warum, Deadline)" />
+        <button id="addGoal">Ziel hinzufügen</button>
+        <div class="grid3">
+          <input id="checkinGoalId" placeholder="Goal ID für Check-in" />
+          <input id="checkinDelta" type="number" step="1" placeholder="Fortschritt + / -" />
+          <input id="checkinNote" placeholder="Check-in Notiz" />
+        </div>
+        <button id="checkinGoal">Check-in speichern</button>
+        <pre id="goalsData"></pre>
+      </section>
+
+      <section>
+        <h2>Go Live & Kickstarter</h2>
+        <p>Prelaunch, Supporter und Verkaufsmodus in einem Block.</p>
+        <div class="row">
+          <button id="openLaunchPage">Öffentliche Launch-Seite öffnen</button>
+          <button id="buildLaunchKit">Launch-Kit generieren</button>
+          <button id="loadSupporters">Supporter laden</button>
+        </div>
+        <div class="grid3">
+          <input id="supporterName" placeholder="Name" />
+          <input id="supporterEmail" placeholder="E-Mail" />
+          <input id="supporterBudget" type="number" step="1" placeholder="Budget Interesse" />
+        </div>
+        <input id="supporterMessage" placeholder="Nachricht / warum du unterstützen willst" />
+        <button id="submitSupporter">Supporter-Eintrag senden</button>
+        <h3>Launch-Kit</h3>
+        <pre id="launchKitData"></pre>
+        <h3>Supporter-Leads</h3>
+        <pre id="supportersData"></pre>
+      </section>
+
+      <section>
+        <h2>Favoriten</h2>
+        <input id="favInput" placeholder="z.B. AAPL,SPY,BTCUSDT" />
+        <button id="saveFavs">Speichern</button>
+        <pre id="favData"></pre>
+      </section>
+
+      <section>
+        <h2>Preis-Alerts</h2>
+        <div class="grid3">
+          <input id="alertSymbol" placeholder="Symbol, z.B. AAPL" />
+          <input id="alertTarget" type="number" step="0.01" placeholder="Zielpreis" />
+          <select id="alertDirection">
+            <option value="above">ueber</option>
+            <option value="below">unter</option>
+          </select>
+        </div>
+        <button id="createAlert">Alert anlegen</button>
+        <pre id="alertData"></pre>
+      </section>
+
+      <section>
+        <h2>Agent Chat (Ollama)</h2>
+        <textarea id="question" placeholder="Frag den Finanz-Agenten..."></textarea>
+        <button id="ask">Senden</button>
+        <pre id="chatOut"></pre>
+      </section>
+
+      <section>
+        <h2>Virtual Trader</h2>
+        <div class="grid3">
+          <select id="execMode">
+            <option value="paper">Paper</option>
+            <option value="kraken_perps">Kraken Perps</option>
+            <option value="custom_webhook">Custom Webhook</option>
+          </select>
+          <input id="accountBalance" type="number" step="0.01" placeholder="Kontostand, z.B. 10000" />
+          <input id="riskPct" type="number" step="0.1" placeholder="Risiko % pro Trade" />
+        </div>
+        <div class="grid3">
+          <input id="leverage" type="number" step="1" placeholder="Leverage" />
+          <input id="targetVolPct" type="number" step="0.1" placeholder="Target Volatilität % p.a." />
+          <input id="krakenKey" placeholder="Kraken API Key (optional)" />
+        </div>
+        <input id="krakenSecret" placeholder="Kraken API Secret (optional)" />
+        <div class="grid3">
+          <input id="maxDailyLossPct" type="number" step="0.1" placeholder="Max Daily Loss %" />
+          <input id="maxOpenTrades" type="number" step="1" placeholder="Max Open Trades" />
+          <input id="cooldownMinutes" type="number" step="1" placeholder="Cooldown Minuten" />
+        </div>
+        <div class="grid3">
+          <input id="minConfidence" type="number" step="1" placeholder="Min Confidence" />
+          <select id="killSwitch">
+            <option value="false">Kill-Switch AUS</option>
+            <option value="true">Kill-Switch AN</option>
+          </select>
+          <div></div>
+        </div>
+        <div class="grid3">
+          <input id="krakenBaseUrl" placeholder="Kraken Base URL (optional)" />
+          <input id="webhookUrl" placeholder="Webhook URL (optional)" />
+          <input id="webhookToken" placeholder="Webhook Token (optional)" />
+        </div>
+        <button id="saveExecSettings">Execution Settings speichern</button>
+        <div class="grid3">
+          <input id="signalSymbol" placeholder="Symbol, z.B. AAPL oder BTCUSDT" />
+          <select id="signalCategory">
+            <option value="aktien">Aktien</option>
+            <option value="krypto">Krypto</option>
+            <option value="etfs">ETF</option>
+          </select>
+          <button id="buildSignal">Signal erstellen</button>
+        </div>
+        <div class="row">
+          <button id="buildBlueprint">Blueprint erstellen</button>
+          <button id="executeTrade">Trade ausführen</button>
+          <button id="runCycleNow">Auto-Zyklus jetzt</button>
+        </div>
+        <div id="assistantSignal" class="signalBox">Noch kein Signal.</div>
+        <canvas id="signalChart" height="95"></canvas>
+        <pre id="signalData"></pre>
+        <h3>Performance</h3>
+        <pre id="tradeOverview"></pre>
+        <h3>Bot-Review (abgeschlossene Trades)</h3>
+        <pre id="tradeReview"></pre>
+        <h3>Trade Historie (virtuell)</h3>
+        <pre id="tradeHistory"></pre>
+        <h3>Quant Risk Dashboard</h3>
+        <button id="refreshQuant">Quant Report aktualisieren</button>
+        <pre id="quantRisk"></pre>
+        <pre id="quantCorrelation"></pre>
+        <pre id="quantMonteCarlo"></pre>
+      </section>
+    </main>
+
+    <script src="/main.js"></script>
+  </body>
+  </html>
+

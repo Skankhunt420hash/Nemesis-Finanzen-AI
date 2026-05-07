@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nemesis Launch</title>
+    <style>
+      body{margin:0;font-family:Inter,Arial,sans-serif;background:#07050e;color:#f7f2ff}
+      .hero{max-width:1000px;margin:40px auto;padding:24px;border:1px solid #5f3ea0;border-radius:16px;background:linear-gradient(145deg,#1a1030,#120a22)}
+      h1{margin:0 0 8px 0;color:#f0c97a}
+      p{color:#cdbdf0}
+      .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+      input,textarea,button{padding:10px;border-radius:8px;border:1px solid #5f3ea0;background:#0f0a1d;color:#f7f2ff}
+      button{background:linear-gradient(90deg,#b05cff,#53d8ff);color:#170c2b;font-weight:700;cursor:pointer}
+      pre{white-space:pre-wrap}
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <h1>Nemesis AI Trader - Founder Launch</h1>
+      <p>Luxury Quant Trading OS fuer Investoren. Werde Early Supporter und sichere Founder-Vorteile.</p>
+      <div class="row">
+        <input id="name" placeholder="Name" />
+        <input id="email" placeholder="E-Mail" />
+        <input id="budget" type="number" placeholder="Budget Interesse" />
+      </div>
+      <input id="ref" placeholder="Referral Code (optional)" />
+      <textarea id="msg" placeholder="Warum willst du dabei sein?"></textarea>
+      <button id="join">Founder Waitlist beitreten</button>
+      <pre id="out"></pre>
+    </div>
+    <script>
+      async function run() {
+        const stats = await fetch('/api/supporters/stats').then(r=>r.json());
+        document.getElementById('out').textContent = `Founder Slots frei: ${stats.founderSlotsLeft}/${stats.founderSlotsTotal}`;
+      }
+      document.getElementById('join').addEventListener('click', async ()=>{
+        const body = {
+          name: document.getElementById('name').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          budget: Number(document.getElementById('budget').value || 0),
+          message: document.getElementById('msg').value.trim(),
+          referredBy: document.getElementById('ref').value.trim() || null,
+          source: 'launch-page'
+        };
+        const res = await fetch('/api/supporters',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        const json = await res.json();
+        document.getElementById('out').textContent = json.ok ? `Danke! Dein Referral Code: ${json.referralCode}` : JSON.stringify(json);
+      });
+      run();
+    </script>
+  </body>
+  </html>
+
